@@ -1,0 +1,126 @@
+﻿
+[94m============================================================
+PHASE 1 VALIDATION TEST SUITE
+Ship Readiness Report v2.3 - 22 Item Checklist
+============================================================[0m
+
+
+[94m============================================================
+A. DATABASE & SECURITY VALIDATION
+============================================================[0m
+
+python : Traceback (most 
+recent call last):
+At line:1 char:1
++ python -u tests/test_phase1_
+validation.py *>&1 | Out-File 
+-FilePath t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : 
+    NotSpecified: (Traceback  
+   (most recent call last):   
+ :String) [], RemoteExcept    
+ion
+    + FullyQualifiedErrorId : 
+    NativeCommandError
+ 
+  File "C:\Users\DELL\.gemini\
+antigravity\scratch\GTM_360\ba
+ckend\tests\test_phase1_valida
+tion.py", line 68, in 
+test_a1_migration_complete
+    print_test(
+    ~~~~~~~~~~^
+        "A1: Migration 
+sequence completed",
+        ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+        workspaces_exist,
+        ^^^^^^^^^^^^^^^^^
+        "All tables created, 
+RLS enabled, RPCs deployed"
+        ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\DELL\.gemini\
+antigravity\scratch\GTM_360\ba
+ckend\tests\test_phase1_valida
+tion.py", line 44, in 
+print_test
+    print(f"{status} | 
+{name}")
+    
+~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\
+Local\Programs\Python\Python31
+4\Lib\encodings\cp1252.py", 
+line 19, in encode
+    return codecs.charmap_enco
+de(input,self.errors,encoding_
+table)[0]
+           ~~~~~~~~~~~~~~~~~~~
+~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^
+UnicodeEncodeError: 'charmap' 
+codec can't encode character 
+'\u2713' in position 5: 
+character maps to <undefined>
+
+During handling of the above 
+exception, another exception 
+occurred:
+
+Traceback (most recent call 
+last):
+  File "C:\Users\DELL\.gemini\
+antigravity\scratch\GTM_360\ba
+ckend\tests\test_phase1_valida
+tion.py", line 464, in 
+<module>
+    run_all_tests()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\DELL\.gemini\
+antigravity\scratch\GTM_360\ba
+ckend\tests\test_phase1_valida
+tion.py", line 424, in 
+run_all_tests
+    results.append(test_a1_mig
+ration_complete())
+                   
+~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\DELL\.gemini\
+antigravity\scratch\GTM_360\ba
+ckend\tests\test_phase1_valida
+tion.py", line 75, in 
+test_a1_migration_complete
+    print_test("A1: Migration 
+sequence completed", False, 
+str(e))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^
+  File "C:\Users\DELL\.gemini\
+antigravity\scratch\GTM_360\ba
+ckend\tests\test_phase1_valida
+tion.py", line 44, in 
+print_test
+    print(f"{status} | 
+{name}")
+    
+~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\
+Local\Programs\Python\Python31
+4\Lib\encodings\cp1252.py", 
+line 19, in encode
+    return codecs.charmap_enco
+de(input,self.errors,encoding_
+table)[0]
+           ~~~~~~~~~~~~~~~~~~~
+~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^
+UnicodeEncodeError: 'charmap' 
+codec can't encode character 
+'\u2717' in position 5: 
+character maps to <undefined>
