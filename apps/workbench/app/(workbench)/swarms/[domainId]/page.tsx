@@ -12,7 +12,7 @@ import Link from 'next/link';
 const DOMAIN_DATA = {
     revenue_health: {
         state: 'Stable',
-        interpretation: 'Revenue operating within integrity baselines. Pipeline coverage sufficient for Q1; early-stage conversion shows expected variance.',
+        interpretation: 'Revenue momentum is stable overall, with early risk signals emerging in renewal cohorts but no broad deterioration detected.',
         swarms: ['Pipeline State Monitoring', 'Forecast Inputs'],
         runs: [
             { name: 'Daily Pulse Check', status: RunState.COMPLETED, confidence: ConfidenceLevel.HIGH },
@@ -22,7 +22,7 @@ const DOMAIN_DATA = {
     },
     market_focus: {
         state: 'Drifting',
-        interpretation: 'Market signal detection diverged from ICP. High intent clusters detected in adjacent industries not currently prioritized.',
+        interpretation: 'Market focus is uneven, with signals clustering outside priority segments and inconsistent enrichment coverage across target accounts.',
         swarms: ['Account Identification', 'ICP & Segment Signals', 'Market Intelligence'],
         runs: [
             { name: 'ICP Refresh', status: RunState.COMPLETED, confidence: ConfidenceLevel.LOW },
@@ -32,7 +32,7 @@ const DOMAIN_DATA = {
     },
     growth_execution: {
         state: 'Uneven',
-        interpretation: 'Outbound velocity high; resonance inconsistent. Engagement is strong but meeting conversion lags behind targets.',
+        interpretation: 'Execution is drifting, with gaps between planned motions and observed activity across multiple stages of the funnel.',
         swarms: ['Messaging & Pitch Drafts', 'Outreach Preparation'],
         runs: [
             { name: 'Outbound Audit', status: RunState.COMPLETED, confidence: ConfidenceLevel.MEDIUM },
@@ -42,7 +42,7 @@ const DOMAIN_DATA = {
     },
     customer_momentum: {
         state: 'Stable',
-        interpretation: 'Expansion signals strong in Enterprise segment. Usage patterns indicate readiness for cross-sell in 3 key accounts.',
+        interpretation: 'Customer momentum is mixed, with strong engagement in core accounts and early softness appearing in lower-touch segments.',
         swarms: ['Expansion Opportunity Detection', 'Account Health Patterns'],
         runs: [
             { name: 'Churn Risk Scan', status: RunState.COMPLETED, confidence: ConfidenceLevel.HIGH },
@@ -52,7 +52,7 @@ const DOMAIN_DATA = {
     },
     system_governance: {
         state: 'Improving',
-        interpretation: 'CRM data integrity improving. Duplicate detection rate improved 15% following last hygiene run.',
+        interpretation: 'System governance is intact, with overrides applied transparently and evidence quality remaining within acceptable bounds.',
         swarms: ['Data Enrichment', 'Deal Summaries'],
         runs: [
             { name: 'Hygiene Sweep', status: RunState.COMPLETED, confidence: ConfidenceLevel.HIGH },
@@ -73,7 +73,7 @@ export default function DomainPage({ params }: { params: { domainId: string } })
     return (
         <main className="max-w-4xl mx-auto py-12 px-4">
             {/* 1. Domain Header */}
-            <div className="mb-12 border-b border-data-200 pb-8">
+            <div className="mb-12 border-b border-slate-200 pb-8">
                 <h1 className="text-3xl font-bold text-slate-900 mb-2">{domain.name}</h1>
                 <p className="text-xl text-slate-600 font-medium leading-relaxed">
                     {domain.purpose}
@@ -95,7 +95,9 @@ export default function DomainPage({ params }: { params: { domainId: string } })
                     </div>
                     <div className="text-right">
                         <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-2">Confidence</span>
-                        <ConfidenceBadge level={ConfidenceLevel.HIGH} />
+                        {/* Use real confidence from data */}
+                        {/* @ts-ignore mock data doesn't strictly type confidence yet, default to HIGH if missing */}
+                        <ConfidenceBadge level={data.runs[0]?.confidence || ConfidenceLevel.HIGH} />
                         <p className="text-xs text-slate-400 mt-2 font-mono">Updated: Just now</p>
                     </div>
                 </div>
@@ -120,15 +122,16 @@ export default function DomainPage({ params }: { params: { domainId: string } })
                     <ul className="space-y-3">
                         {data.swarms.map((swarm: string) => (
                             <li key={swarm} className="group">
-                                <Link href="#" className="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded hover:border-slate-300 transition-colors">
-                                    <div className="w-8 h-8 rounded bg-white border border-slate-200 flex items-center justify-center text-slate-400 group-hover:text-slate-600">
+                                {/* Non-clickable placeholder */}
+                                <div className="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded">
+                                    <div className="w-8 h-8 rounded bg-white border border-slate-200 flex items-center justify-center text-slate-400">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                             <circle cx="12" cy="12" r="3"></circle>
                                             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                                         </svg>
                                     </div>
                                     <span className="font-medium text-slate-700">{swarm}</span>
-                                </Link>
+                                </div>
                             </li>
                         ))}
                     </ul>

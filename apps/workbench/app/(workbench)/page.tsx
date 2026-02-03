@@ -10,6 +10,7 @@ export default function RevOSHome() {
     const domains = getAllDomains();
 
     // Mock states for the snapshot strip (as per spec example)
+    // TODO: replace with system_state table
     const domainStates = {
         revenue_health: { state: 'Stable', confidence: ConfidenceLevel.HIGH },
         market_focus: { state: 'Drifting', confidence: ConfidenceLevel.MEDIUM },

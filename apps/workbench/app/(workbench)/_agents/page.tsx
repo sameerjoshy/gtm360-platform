@@ -37,7 +37,7 @@ export default function AgentDirectoryPage() {
         <main className="max-w-5xl mx-auto py-12 px-4">
             <PageHeader
                 title="Agent Directory"
-                purpose="Registry of all active autonomous agents across the revenue lifecycle."
+                purpose="Registry of all active specialized agents across the revenue lifecycle."
             />
 
             <SystemNotice title="governance protocol">
